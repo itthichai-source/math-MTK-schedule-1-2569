@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตารางสอน | กลุ่มสาระคณิตศาสตร์ โรงเรียนมัธยมตระการพืชผล</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&family=Kanit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2744;
+    --navy-mid: #1a3a6b;
+    --navy-light: #2352a0;
+    --gold: #c9a227;
+    --gold-light: #e8c65a;
+    --cream: #faf8f3;
+    --white: #ffffff;
+    --gray-50: #f8f9fa;
+    --gray-100: #f0f2f5;
+    --gray-200: #e2e6ea;
+    --gray-400: #9aa3af;
+    --gray-600: #5a6475;
+    --gray-800: #2d3442;
+    --text: #1a2035;
+    --shadow-sm: 0 1px 3px rgba(15,39,68,0.08), 0 1px 2px rgba(15,39,68,0.04);
+    --shadow-md: 0 4px 12px rgba(15,39,68,0.10), 0 2px 4px rgba(15,39,68,0.06);
+    --shadow-lg: 0 8px 24px rgba(15,39,68,0.12), 0 4px 8px rgba(15,39,68,0.06);
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .logo-circle {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Kanit', sans-serif;
+    font-size: 18px; font-weight: 600;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+  .header-text { flex: 1; }
+  .header-title {
+    font-family: 'Kanit', sans-serif;
+    font-size: 17px; font-weight: 500;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .header-sub { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 1px; }
+  .header-badge {
+    background: rgba(201,162,39,0.15);
+    border: 1px solid rgba(201,162,39,0.35);
+    color: var(--gold-light);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    background: var(--navy-mid);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .stats-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    gap: 24px;
+  }
+  .stat-item { display: flex; align-items: center; gap: 6px; }
+  .stat-num { font-family: 'Kanit', sans-serif; font-size: 16px; font-weight: 500; color: var(--gold-light); }
+  .stat-lbl { font-size: 11px; color: rgba(255,255,255,0.5); }
+
+  /* Main */
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 24px 60px; }
+
+  /* Filter card */
+  .filter-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    border: 1px solid var(--gray-200);
+  }
+  .filter-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+  }
+  .filter-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gray-600);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  select, input[type="text"] {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--gray-50);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+    cursor: pointer;
+  }
+  select:focus, input[type="text"]:focus {
+    border-color: var(--navy-light);
+    box-shadow: 0 0 0 3px rgba(35,82,160,0.1);
+    background: var(--white);
+  }
+  .btn-reset {
+    padding: 9px 18px;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    white-space: nowrap;
+  }
+  .btn-reset:hover { background: var(--navy-light); }
+  .btn-reset:active { transform: scale(0.97); }
+
+  /* Result count */
+  .result-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .result-count { font-size: 13px; color: var(--gray-600); }
+  .result-count strong { color: var(--navy); }
+
+  /* Teacher cards grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  /* Teacher card */
+  .teacher-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .teacher-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+  .card-header {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Kanit', sans-serif;
+    font-size: 13px; font-weight: 500;
+    flex-shrink: 0;
+  }
+  .card-name { font-size: 14px; font-weight: 500; color: var(--navy); line-height: 1.4; }
+  .card-levels { font-size: 11.5px; color: var(--gray-400); margin-top: 1px; }
+
+  /* Course rows */
+  .card-body { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .course-row { display: flex; gap: 10px; align-items: flex-start; }
+  .course-code {
+    font-family: 'Kanit', sans-serif;
+    font-size: 11px; font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .course-info { flex: 1; min-width: 0; }
+  .course-name { font-size: 12.5px; color: var(--gray-600); line-height: 1.4; margin-bottom: 5px; }
+  .rooms-wrap { display: flex; flex-wrap: wrap; gap: 4px; }
+  .room-chip {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--gray-100);
+    color: var(--navy);
+    border: 1px solid var(--gray-200);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .room-chip.highlight {
+    background: #e8f0fc;
+    color: var(--navy-light);
+    border-color: #c5d5f5;
+  }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--gray-400);
+  }
+  .empty-icon {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .empty-state h3 { font-size: 15px; color: var(--gray-600); font-weight: 500; margin-bottom: 6px; }
+  .empty-state p { font-size: 13px; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--gray-400);
+    border-top: 1px solid var(--gray-200);
+    margin-top: 40px;
+    background: var(--white);
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .filter-row { grid-template-columns: 1fr 1fr; }
+    .filter-row .btn-wrap { grid-column: 1/-1; }
+    .stats-inner { gap: 14px; flex-wrap: wrap; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .header-badge { display: none; }
+  }
+
+  /* Animations */
+  .teacher-card { animation: fadeUp .25s ease both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-circle">คณ</div>
+    <div class="header-text">
+      <div class="header-title">กลุ่มสาระการเรียนรู้คณิตศาสตร์</div>
+      <div class="header-sub">โรงเรียนมัธยมตระการพืชผล · ภาคเรียนที่ 1 ปีการศึกษา 2569</div>
+    </div>
+    <div class="header-badge">ตารางสอน</div>
+  </div>
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item"><span class="stat-num" id="stat-teachers">22</span><span class="stat-lbl">ครูผู้สอน</span></div>
+      <div class="stat-item"><span class="stat-num">6</span><span class="stat-lbl">ระดับชั้น</span></div>
+      <div class="stat-item"><span class="stat-num" id="stat-courses">0</span><span class="stat-lbl">รายวิชา</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="filter-card">
+    <div class="filter-row">
+      <div class="filter-group">
+        <label>ชื่อครู</label>
+        <select id="selTeacher" onchange="render()">
+          <option value="">ครูทุกคน</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>ระดับชั้น</label>
+        <select id="selLevel" onchange="render()">
+          <option value="">ทุกระดับชั้น</option>
+          <option value="ม.1">มัธยมศึกษาปีที่ 1</option>
+          <option value="ม.2">มัธยมศึกษาปีที่ 2</option>
+          <option value="ม.3">มัธยมศึกษาปีที่ 3</option>
+          <option value="ม.4">มัธยมศึกษาปีที่ 4</option>
+          <option value="ม.5">มัธยมศึกษาปีที่ 5</option>
+          <option value="ม.6">มัธยมศึกษาปีที่ 6</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>ค้นหาวิชา</label>
+        <input type="text" id="searchCourse" placeholder="เช่น ค21101 หรือ เพิ่มเติม" oninput="render()">
+      </div>
+      <div class="btn-wrap">
+        <button class="btn-reset" onclick="resetFilters()">รีเซ็ต</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-meta">
+    <div class="result-count" id="resultCount"></div>
+  </div>
+
+  <div id="results"></div>
+</main>
+
+<footer>
+  ข้อมูล ณ ภาคเรียนที่ 1 ปีการศึกษา 2569 &nbsp;·&nbsp; กลุ่มสาระการเรียนรู้คณิตศาสตร์ โรงเรียนมัธยมตระการพืชผล
+</footer>
+
+<script>
+const DATA = [
+  {teacher:"นายไพรี พันธ์สุวรรณ",level:"ม.1",code:"ค21101",name:"คณิตศาสตร์ 1",rooms:[1,9,14,15]},
+  {teacher:"นายไพรี พันธ์สุวรรณ",level:"ม.1",code:"ค21201",name:"คณิตศาสตร์เพิ่มเติม 1",rooms:[12,13]},
+  {teacher:"นายไพรี พันธ์สุวรรณ",level:"ม.1",code:"ว20251",name:"ของเล่นของใช้",rooms:[12]},
+  {teacher:"นางณัฐภัทรชญา ถนอมสุข",level:"ม.1",code:"ค21101",name:"คณิตศาสตร์ 1",rooms:[3,6,12,13]},
+  {teacher:"นางณัฐภัทรชญา ถนอมสุข",level:"ม.1",code:"ค21201",name:"คณิตศาสตร์เพิ่มเติม 1",rooms:[5,9,10]},
+  {teacher:"นางสาวประภัสสร เทียมทัศ",level:"ม.1",code:"ค21101",name:"คณิตศาสตร์ 1",rooms:[4]},
+  {teacher:"นางสาวประภัสสร เทียมทัศ",level:"ม.3",code:"ค23101",name:"คณิตศาสตร์ 5",rooms:[6,12,13,14,15]},
+  {teacher:"นายสักขี ผางพันธ์",level:"ม.1",code:"ค21101",name:"คณิตศาสตร์ 1",rooms:[5,7,11]},
+  {teacher:"นายสักขี ผางพันธ์",level:"ม.4",code:"ค31201",name:"คณิตศาสตร์เพิ่มเติม 1",rooms:[3,6,8]},
+  {teacher:"นางณัฏฐชา พวงทอง",level:"ม.1",code:"ค21101",name:"คณิตศาสตร์ 1",rooms:[2,8,10]},
+  {teacher:"นางณัฏฐชา พวงทอง",level:"ม.5",code:"ค32201",name:"คณิตศาสตร์เพิ่มเติม 3",rooms:[3,6,7]},
+  {teacher:"นายอิทธิชัย แจ่มใส",level:"ม.1",code:"ค21201",name:"คณิตศาสตร์เพิ่มเติม 1",rooms:[6,14]},
+  {teacher:"นายอิทธิชัย แจ่มใส",level:"ม.4",code:"ค31101",name:"คณิตศาสตร์ 1",rooms:[1,4,7,9,10,12]},
+  {teacher:"นายอิทธิชัย แจ่มใส",level:"ม.4",code:"ว31281",name:"พื้นฐานโครงงาน",rooms:[9]},
+  {teacher:"สิบเอกสมประสงค์ วังขอม",level:"ม.1",code:"ค21201",name:"คณิตศาสตร์เพิ่มเติม 1",rooms:[7,8,11,15]},
+  {teacher:"สิบเอกสมประสงค์ วังขอม",level:"ม.5",code:"ค30291",name:"คณิตศาสตร์ พสวท 1",rooms:[12]},
+  {teacher:"สิบเอกสมประสงค์ วังขอม",level:"ม.6",code:"ค33201",name:"คณิตศาสตร์เพิ่มเติม 5",rooms:[8,12]},
+  {teacher:"สิบเอกสมประสงค์ วังขอม",level:"ม.6",code:"ค30215",name:"คณิตศาสตร์เพิ่มเติม 5",rooms:[11]},
+  {teacher:"นายสุวิทย์ จันทร์สอง",level:"ม.1",code:"ค20221",name:"สนุกคิดคณิตศาสตร์",rooms:[14]},
+  {teacher:"นายสุวิทย์ จันทร์สอง",level:"ม.5",code:"ค32201",name:"คณิตศาสตร์เพิ่มเติม 3",rooms:[2,4,5,9,12]},
+  {teacher:"นางดรุณี โทนผุย",level:"ม.2",code:"ค22101",name:"คณิตศาสตร์ 3",rooms:[1,7,9,15]},
+  {teacher:"นางดรุณี โทนผุย",level:"ม.2",code:"ค22201",name:"คณิตศาสตร์เพิ่มเติม 3",rooms:[6,11,13]},
+  {teacher:"นางวิมลรัตน์ พิพัฒน์",level:"ม.2",code:"ค22101",name:"คณิตศาสตร์ 3",rooms:[3,10,11,12]},
+  {teacher:"นางวิมลรัตน์ พิพัฒน์",level:"ม.2",code:"ค22201",name:"คณิตศาสตร์เพิ่มเติม 3",rooms:[5,9]},
+  {teacher:"นางวิมลรัตน์ พิพัฒน์",level:"ม.2",code:"ว20253",name:"วิทยาศาสตร์กับความงาม",rooms:[12]},
+  {teacher:"นางสาวบุณยานุช อุสาจิตร",level:"ม.2",code:"ค22101",name:"คณิตศาสตร์ 3",rooms:[4,8,13]},
+  {teacher:"นางสาวบุณยานุช อุสาจิตร",level:"ม.2",code:"ค22201",name:"คณิตศาสตร์เพิ่มเติม 3",rooms:[8,12,14]},
+  {teacher:"นางสาวบุณยานุช อุสาจิตร",level:"ม.2",code:"ค20213",name:"คณิตศาสตร์ในชีวิตประจำวัน",rooms:[15]},
+  {teacher:"นางอัมรา ยุตวัน",level:"ม.2",code:"ค22101",name:"คณิตศาสตร์ 3",rooms:[2,5,6,14]},
+  {teacher:"นางอัมรา ยุตวัน",level:"ม.2",code:"ค22201",name:"คณิตศาสตร์เพิ่มเติม 3",rooms:[7,10,15]},
+  {teacher:"นางสาวศศิธร สมดี",level:"ม.2",code:"ค20223",name:"กิจกรรมเชิงเรขาคณิต GSP",rooms:[14]},
+  {teacher:"นางสาวศศิธร สมดี",level:"ม.5",code:"ค32101",name:"คณิตศาสตร์ 3",rooms:[2,4,6,7,8,10,11,12]},
+  {teacher:"นางบรรธนา ศรีสะอาด",level:"ม.3",code:"ค23101",name:"คณิตศาสตร์ 5",rooms:[3,5,8,9]},
+  {teacher:"นางบรรธนา ศรีสะอาด",level:"ม.3",code:"ค23201",name:"คณิตศาสตร์เพิ่มเติม 5",rooms:[6,11,12]},
+  {teacher:"นางกรณิกา ขัสดี",level:"ม.3",code:"ค23101",name:"คณิตศาสตร์ 5",rooms:[1,11]},
+  {teacher:"นางกรณิกา ขัสดี",level:"ม.3",code:"ค23201",name:"คณิตศาสตร์เพิ่มเติม 5",rooms:[5,7,8,9,10]},
+  {teacher:"นางกรณิกา ขัสดี",level:"ม.3",code:"ว20255",name:"โครงงานและนวัตกรรม",rooms:[12]},
+  {teacher:"นางสร้อยฟ้า มาลาสาย",level:"ม.3",code:"ค23101",name:"คณิตศาสตร์ 5",rooms:[2,4,7,10]},
+  {teacher:"นางสร้อยฟ้า มาลาสาย",level:"ม.3",code:"ค23201",name:"คณิตศาสตร์เพิ่มเติม 5",rooms:[13,14,15]},
+  {teacher:"นายจันทา โกมลศรี",level:"ม.3",code:"ค20202",name:"คนปัญหาความคิด",rooms:[14,15]},
+  {teacher:"นายจันทา โกมลศรี",level:"ม.6",code:"ค33101",name:"คณิตศาสตร์ 5",rooms:[9,10,11,12]},
+  {teacher:"นายจันทา โกมลศรี",level:"ม.6",code:"ค33201",name:"คณิตศาสตร์เพิ่มเติม 5",rooms:[2,3]},
+  {teacher:"นางสาวสุภาวดี พิมพ์พรหมมา",level:"ม.4",code:"ค31101",name:"คณิตศาสตร์ 1",rooms:[2,6,8]},
+  {teacher:"นางสาวสุภาวดี พิมพ์พรหมมา",level:"ม.4",code:"ค31201",name:"คณิตศาสตร์เพิ่มเติม 1",rooms:[4,5,7]},
+  {teacher:"นางสาวสุภาวดี พิมพ์พรหมมา",level:"ม.4",code:"ค30211",name:"คณิตศาสตร์เพิ่มเติม 1",rooms:[11]},
+  {teacher:"นางสาวจริยาภรณ์ เจริญศรีเมือง",level:"ม.4",code:"ค31101",name:"คณิตศาสตร์ 1",rooms:[3,5,11]},
+  {teacher:"นางสาวจริยาภรณ์ เจริญศรีเมือง",level:"ม.4",code:"ค31201",name:"คณิตศาสตร์เพิ่มเติม 1",rooms:[2,9,12]},
+  {teacher:"นางสาวจริยาภรณ์ เจริญศรีเมือง",level:"ม.4",code:"ค30201",name:"คณิตศาสตร์เสริมศักยภาพ 1",rooms:[10]},
+  {teacher:"นายไกรสรณ์ หินนาค",level:"ม.4",code:"ค30293",name:"คณิตศาสตร์ พสวท",rooms:[12]},
+  {teacher:"นายไกรสรณ์ หินนาค",level:"ม.6",code:"ค33101",name:"คณิตศาสตร์ 5",rooms:[1,2,3,4,5,6,7,8]},
+  {teacher:"นางสาวจรินทรญาดา ปัตไตร",level:"ม.5",code:"ค32101",name:"คณิตศาสตร์ 3",rooms:[1,3,5,9]},
+  {teacher:"นางสาวจรินทรญาดา ปัตไตร",level:"ม.5",code:"ค32202",name:"คณิตศาสตร์เพิ่มเติม 3",rooms:[8]},
+  {teacher:"นางสาวจรินทรญาดา ปัตไตร",level:"ม.5",code:"ค30213",name:"คณิตศาสตร์เพิ่มเติม 3",rooms:[11]},
+  {teacher:"นางสาวจรินทรญาดา ปัตไตร",level:"ม.5",code:"ค30203",name:"คณิตศาสตร์เสริมศักยภาพ 3",rooms:[10]},
+  {teacher:"นางสาวจรินทรญาดา ปัตไตร",level:"ม.5",code:"ว32281",name:"โครงงานและนวัตกรรม",rooms:[9]},
+  {teacher:"นางจิรภัทร รุจิตร",level:"ม.6",code:"ค33201",name:"คณิตศาสตร์เพิ่มเติม 5",rooms:[4,5,6,7,9,10]},
+  {teacher:"นางจิรภัทร รุจิตร",level:"ม.6",code:"ค30205",name:"คณิตศาสตร์เสริมศักยภาพ 5",rooms:[10]},
+];
+
+const AVATAR_COLORS = [
+  {bg:"#e8edf8",text:"#1a3a6b"},{bg:"#e4f4ec",text:"#0f5c34"},
+  {bg:"#faeee8",text:"#7a3010"},{bg:"#f5e8f0",text:"#6b1f45"},
+  {bg:"#e8f4fb",text:"#0c4272"},{bg:"#f3f0e4",text:"#5a4a10"},
+  {bg:"#f0e8f4",text:"#4a1f6b"},{bg:"#e8f0e8",text:"#1f4a1f"},
+  {bg:"#faeaea",text:"#6b1f1f"},
+];
+const CODE_COLORS = [
+  {bg:"#eef2fc",text:"#2352a0"},{bg:"#e4f5ef",text:"#0d6b46"},
+  {bg:"#faeee8",text:"#8b3a10"},{bg:"#fdf0e0",text:"#7a5000"},
+  {bg:"#ede8f8",text:"#4a2da0"},{bg:"#e8f5e4",text:"#2d6b10"},
+];
+
+const teachers = [...new Set(DATA.map(d=>d.teacher))].sort();
+const sel = document.getElementById('selTeacher');
+teachers.forEach(t => {
+  const o = document.createElement('option');
+  o.value = t; o.textContent = t;
+  sel.appendChild(o);
+});
+
+const tColor = {}, codeColor = {};
+teachers.forEach((t,i) => tColor[t] = AVATAR_COLORS[i % AVATAR_COLORS.length]);
+[...new Set(DATA.map(d=>d.code))].forEach((c,i) => codeColor[c] = CODE_COLORS[i % CODE_COLORS.length]);
+
+document.getElementById('stat-courses').textContent = [...new Set(DATA.map(d=>d.code))].length;
+
+function initials(name) {
+  const clean = name.replace(/^(นาย|นาง|นางสาว|สิบเอก)/,'').trim().split(' ');
+  return clean.map(p=>p[0]||'').slice(0,2).join('');
+}
+
+function render() {
+  const tv = document.getElementById('selTeacher').value;
+  const lv = document.getElementById('selLevel').value;
+  const sq = document.getElementById('searchCourse').value.toLowerCase().trim();
+
+  let rows = DATA;
+  if (tv) rows = rows.filter(r => r.teacher === tv);
+  if (lv) rows = rows.filter(r => r.level === lv);
+  if (sq) rows = rows.filter(r => r.code.toLowerCase().includes(sq) || r.name.toLowerCase().includes(sq));
+
+  const grouped = {};
+  rows.forEach(r => {
+    if (!grouped[r.teacher]) grouped[r.teacher] = [];
+    grouped[r.teacher].push(r);
+  });
+
+  const tkeys = Object.keys(grouped);
+  const countEl = document.getElementById('resultCount');
+  countEl.innerHTML = tkeys.length
+    ? `แสดง <strong>${tkeys.length}</strong> ครู · <strong>${rows.length}</strong> รายวิชา`
+    : '';
+
+  const out = document.getElementById('results');
+  if (!tkeys.length) {
+    out.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">🔍</div>
+      <h3>ไม่พบข้อมูล</h3>
+      <p>ลองเปลี่ยนเงื่อนไขการค้นหา</p>
+    </div>`;
+    return;
+  }
+
+  out.innerHTML = '';
+  const grid = document.createElement('div');
+  grid.className = 'cards-grid';
+
+  tkeys.forEach((t, idx) => {
+    const c = tColor[t] || AVATAR_COLORS[0];
+    const levels = [...new Set(grouped[t].map(r=>r.level))].join(', ');
+    const card = document.createElement('div');
+    card.className = 'teacher-card';
+    card.style.animationDelay = (idx * 0.04) + 's';
+
+    const courseRows = grouped[t].map(r => {
+      const bc = codeColor[r.code] || CODE_COLORS[0];
+      const pills = r.rooms.map(n =>
+        `<span class="room-chip">${r.level}/${n}</span>`
+      ).join('');
+      return `<div class="course-row">
+        <span class="course-code" style="background:${bc.bg};color:${bc.text}">${r.code}</span>
+        <div class="course-info">
+          <div class="course-name">${r.name}</div>
+          <div class="rooms-wrap">${pills}</div>
+        </div>
+      </div>`;
+    }).join('');
+
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="avatar" style="background:${c.bg};color:${c.text}">${initials(t)}</div>
+        <div>
+          <div class="card-name">${t}</div>
+          <div class="card-levels">${levels}</div>
+        </div>
+      </div>
+      <div class="card-body">${courseRows}</div>`;
+    grid.appendChild(card);
+  });
+
+  out.appendChild(grid);
+}
+
+function resetFilters() {
+  document.getElementById('selTeacher').value = '';
+  document.getElementById('selLevel').value = '';
+  document.getElementById('searchCourse').value = '';
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
